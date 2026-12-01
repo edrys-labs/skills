@@ -3,6 +3,7 @@
   { "file": "monaco-editor", "url": "https://edrys-labs.github.io/module-monaco-editor/", "repo": "edrys-labs/module-monaco-editor" },
   { "file": "pyxtermjs", "url": "https://edrys-labs.github.io/module-pyxtermjs/index.html", "repo": "edrys-labs/module-pyxtermjs" },
   { "file": "streaming", "url": "https://edrys-labs.github.io/module-streaming/index.html", "repo": "edrys-labs/module-streaming" },
+  { "file": "serial-plotter", "url": "https://edrys-labs.github.io/module-serial-plotter/", "repo": "edrys-labs/module-serial-plotter" },
   { "file": "serial", "url": "https://edrys-labs.github.io/module-serial/", "repo": "edrys-labs/module-serial" },
   { "file": "avr8js", "url": "https://edrys-labs.github.io/module-avr8js/index.html", "repo": "edrys-labs/module-avr8js" },
   { "file": "blockly-duino-v2", "url": "https://edrys-labs.github.io/module-blockly-duino-v2/index.html", "repo": "edrys-labs/module-blockly-duino-v2" },

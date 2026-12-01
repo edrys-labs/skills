@@ -79,6 +79,7 @@ Start from the closest example instead of a blank file:
 | [blockly-duino-v2](reference/module-catalog/blockly-duino-v2.md) | block-based Arduino programming | with its runner |
 | [blockly-micropython](reference/module-catalog/blockly-micropython.md) | block-based MicroPython (Calliope mini, micro:bit, any board), blocks and Python side by side | with its runner |
 | [pyxtermjs](reference/module-catalog/pyxtermjs.md) | shell on the station computer; compiles and uploads code | `station` |
+| [serial-plotter](reference/module-catalog/serial-plotter.md) | live line or radar plot of a device's serial output, fed by pyxtermjs | `station` |
 | [serial](reference/module-catalog/serial.md) | a device's serial console via Web Serial | `station` |
 | [micropython-webrepl](reference/module-catalog/micropython-webrepl.md) | REPL of a Wi-Fi MicroPython board | `station` |
 | [arduinoview](reference/module-catalog/arduinoview.md) | GUI sent by the Arduino sketch itself | `station` |

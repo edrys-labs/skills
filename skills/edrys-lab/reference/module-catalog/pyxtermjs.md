@@ -91,6 +91,10 @@ terminal server on the station computer; see [stations.md](../stations.md) for r
 
 A plain Linux terminal for students to type into: leave out `workflow` and `script`, keep `enable`.
 
+To plot the device's serial output, end the `script` with `serial-plotter.py -p $PORT -b $BAUD` (add
+`-t radar` for angle/distance data). On its own it draws a text plot in the terminal. With `--emit` it
+feeds a [serial-plotter](serial-plotter.md) module instead.
+
 **Pitfalls:**
 
 - Without `enable`, students only see output: they can't type, and their Execute does nothing.
