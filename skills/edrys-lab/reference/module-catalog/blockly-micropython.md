@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-blockly-micropython
 - **Default rooms (`show-in`):** `*`
 - **Description:** Program MicroPython boards (Calliope mini, micro:bit, or any board) with blocks, as text, or both side by side: a change in the blocks rewrites the Python, a change in the Python rebuilds the blocks. With synchronize, everyone in a room edits one program together; the run button sends the Python to the room, e.g. to module-micropython-simulator or a terminal at the station. Configuration options: https://github.com/edrys-labs/module-blockly-micropython
-- **Schema read:** 2026-11-23
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-hardware-control
 - **Default rooms (`show-in`):** `station`
 - **Description:** Hardware control module for Digilent Analog Discovery 2. Allows remote control of buttons, potentiometers, and other hardware components.
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

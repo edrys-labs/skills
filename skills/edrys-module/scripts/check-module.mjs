@@ -92,6 +92,23 @@ try {
 
 const isYaml = /\.ya?ml$/i.test(loaded.file.replace(/[?#].*$/, ''))
 let name = ''
+// A module text that is plain, or one per language ({ en, de, … }): its English text.
+function english(text) {
+  if (typeof text === 'string') return text
+  if (!text || typeof text !== 'object') return ''
+  return typeof text.en === 'string' ? text.en : Object.values(text).find((v) => typeof v === 'string') || ''
+}
+
+// A per-language label, hint or description needs an English text, and no empty ones.
+function checkTexts(where, text) {
+  if (text === undefined || typeof text === 'string') return
+  if (!text || typeof text !== 'object' || Array.isArray(text)) return error(`${where} must be a text, or one text per language ({ en: '…', de: '…' })`)
+  if (typeof text.en !== 'string' || !text.en) warn(`${where} has no English text (en); users of a missing language see some other language`)
+  for (const [lang, value] of Object.entries(text)) {
+    if (typeof value !== 'string' || !value.trim()) warn(`${where}.${lang} is empty or not a text`)
+  }
+}
+
 let description = ''
 let showIn = ['*']
 let rawSchema = ''
@@ -109,7 +126,8 @@ if (isYaml) {
     yaml = {}
   }
   name = yaml.name || ''
-  description = yaml.description || ''
+  checkTexts('description', yaml.description)
+  description = english(yaml.description)
   showIn = yaml['show-in'] || ['*']
   if (!Array.isArray(showIn)) {
     error(`show-in must be a YAML list in a YAML module (show-in: ['*']); a string fails to load ("Could not load the YAML-declaration")`)
@@ -130,7 +148,8 @@ if (isYaml) {
 } else {
   const html = loaded.text
   const meta = {}
-  for (const tag of tags(html, 'meta')) if (tag.name) meta[tag.name] = tag.content ?? ''
+  // a tag with lang is a translation; the one without is the English text
+  for (const tag of tags(html, 'meta')) if (tag.name && !tag.lang) meta[tag.name] = tag.content ?? ''
   const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)
   if (title) name = decode(title[1]).trim()
   else error('no <title>: edrys-Lite fails to read the module ("<Error: exception scraping module>")')
@@ -216,6 +235,8 @@ if (schema) {
       // 'text' is common in published modules and renders like 'string'
       if (!FIELD_TYPES.includes(type) && type !== 'text') warn(`${where}: type "${type}" is unknown and shown as a text field (types: ${FIELD_TYPES.join(', ')})`)
       if (!spec.hint) warn(`${where}: no hint; it is the only help the lab author sees`)
+      checkTexts(`${where}.hint`, spec.hint)
+      checkTexts(`${where}.label`, spec.label)
       const options = spec.options
       if ((NEEDS_OPTIONS.includes(type) || type === 'combobox') && options !== undefined && !Array.isArray(options)) {
         error(`${where}: options must be a list`)
@@ -294,16 +315,6 @@ if (/\bEdrys\.(liveClass|liveRoom|liveUser)\b[\w$.?\[\]'"]*\s*(=(?!=)|\+=|-=)/.t
 
 for (const m of body.matchAll(/\bEdrys\.sendMessage\(\s*([^,()]*(\([^()]*\))?[^,()]*)\)/g)) {
   warn(`Edrys.sendMessage(${m[1].trim()}) has no body: a message without a body is dropped. Pass one, e.g. sendMessage(subject, true)`)
-}
-
-if (inlined) {
-  // edrys-Lite builds the data: URL with escape(): '…' becomes '%u2026' and is shown literally
-  const lines = loaded.text.split('\n')
-  const bad = lines.map((line, i) => [i + 1, line.match(/[^\x00-\x7f]/)?.[0]]).filter(([, ch]) => ch)
-  if (bad.length) {
-    const where = bad.slice(0, 5).map(([n, ch]) => `line ${n} "${ch}"`).join(', ')
-    error(`non-ASCII characters (${where}${bad.length > 5 ? ', …' : ''}) are garbled on the data: URL (e.g. "Loading%u2026"). Use HTML entities (&hellip;) or JS escapes (\\u2026)`)
-  }
 }
 
 if (inlined && /\b(localStorage|sessionStorage|indexedDB|Edrys\.(setItem|getItem))\b/.test(body)) {

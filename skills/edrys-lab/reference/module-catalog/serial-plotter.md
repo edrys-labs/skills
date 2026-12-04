@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-serial-plotter
 - **Default rooms (`show-in`):** `*`
 - **Description:** Plots the serial data that serial-plotter.py --emit sends through the station's terminal (module-pyxtermjs): a line plot of named values, or a radar of angle and distance. https://github.com/edrys-labs/module-serial-plotter
-- **Schema read:** 2026-12-01
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

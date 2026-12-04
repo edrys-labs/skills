@@ -7,7 +7,7 @@
 - **Default rooms (`show-in`):** `*`
 - **Inlined** (data: URL): runs with an opaque origin
 - **Description:** Helper for embedding any kind of external resource (use either src or srcdoc). For more information see https://github.com/edrys-labs/module-iframe
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

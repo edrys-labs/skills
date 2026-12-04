@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-station-light-control
 - **Default rooms (`show-in`):** `station, station-only`
 - **Description:** Switches an Elgato light in a station on while users are in it, through a small light server on the station's machine. https://github.com/edrys-labs/module-station-light-control
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

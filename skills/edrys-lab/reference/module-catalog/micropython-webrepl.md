@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-micropython-webrepl
 - **Default rooms (`show-in`):** `station`
 - **Description:** A MicroPython board's REPL (WebREPL) in a station room: everyone in the room can type into it, send and get files, and run code from editor modules. For more information, visit: https://github.com/edrys-labs/module-micropython-webrepl
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

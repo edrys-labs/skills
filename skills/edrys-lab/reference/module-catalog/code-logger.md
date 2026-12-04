@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-code-logger
 - **Default rooms (`show-in`):** `*, teacher-only`
 - **Description:** Logs the code that is run in a room (e.g. with an editor's Execute button), for teachers. https://github.com/edrys-labs/module-code-logger
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

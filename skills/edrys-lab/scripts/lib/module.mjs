@@ -7,6 +7,13 @@ import YAML from 'js-yaml'
 
 export { YAML }
 
+// A module text that is plain, or one per language ({ en, de, … }): its English text.
+export function english(text) {
+  if (typeof text === 'string') return text
+  if (!text || typeof text !== 'object') return ''
+  return typeof text.en === 'string' ? text.en : Object.values(text).find((v) => typeof v === 'string') || ''
+}
+
 export const CONFIG_TYPES = ['config', 'studentConfig', 'teacherConfig', 'stationConfig']
 
 // Same as edrys-Lite's parse(): JSON first, YAML otherwise. YAML also accepts
@@ -87,13 +94,14 @@ export async function getModuleInfo(source) {
     const yaml = YAML.load(text) || {}
     info.kind = 'yaml'
     info.name = yaml.name || ''
-    info.description = yaml.description || ''
+    info.description = english(yaml.description)
     info.icon = yaml.icon || ''
     info.showIn = yaml['show-in'] || ['*']
     info.rawSchema = yaml['module-config'] || ''
   } else {
     const meta = {}
-    for (const tag of metaTags(text)) if (tag.name) meta[tag.name] = tag.content ?? ''
+    // a tag with lang is a translation; the one without is the English text
+    for (const tag of metaTags(text)) if (tag.name && !tag.lang) meta[tag.name] = tag.content ?? ''
     if (meta.fetch && meta.fetch !== 'false') info.kind = 'inlined'
     info.name = titleOf(text) || meta.name || ''
     info.description = meta.description || ''

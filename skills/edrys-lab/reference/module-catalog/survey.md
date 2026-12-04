@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-survey
 - **Default rooms (`show-in`):** `station`
 - **Description:** A SurveyJS survey for station rooms: everyone in the room can answer, the station stores the answers and charts them. https://github.com/edrys-labs/module-survey
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

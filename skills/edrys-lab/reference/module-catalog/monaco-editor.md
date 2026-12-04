@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-monaco-editor
 - **Default rooms (`show-in`):** `*`
 - **Description:** Collaborative code editor module for Edrys classrooms, built on Monaco Editor with real-time CRDT sync. For more information visit: https://github.com/edrys-labs/module-monaco-editor
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 
@@ -18,7 +18,7 @@
 | `value` | code-area |  | Initial code shown in the editor |
 | `runCommand` | string |  | Message subject sent when Execute is clicked (default: execute) |
 | `language` | combobox: cpp / c / python / javascript / typescript / java / csharp / go / rust / bash / sql / html / css / json / yaml / markdown / plaintext |  | Editor language (default: cpp); any Monaco language id works |
-| `theme` | radio-button: auto / vs-light / vs-dark |  | Editor colours; auto follows the light/dark setting of each device |
+| `theme` | radio-button: auto / vs-light / vs-dark |  | Editor colours; auto follows the light or dark theme of the classroom |
 | `synchronize` | boolean |  | Share one document across all peers in the room; otherwise each peer edits its own copy |
 | `readOnly` | boolean |  | Make the editor read-only for everyone |
 | `showLanguageSelector` | boolean |  | Let teachers and stations change the language for everyone |

@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-streaming
 - **Default rooms (`show-in`):** `station`
 - **Description:** Allow a station to continuously stream video and/or audio to all connected teachers and students. For more information and configuration, see: https://github.com/edrys-labs/module-streaming
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

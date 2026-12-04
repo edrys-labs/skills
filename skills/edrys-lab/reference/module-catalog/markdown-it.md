@@ -7,7 +7,7 @@
 - **Default rooms (`show-in`):** `*`
 - **Inlined** (data: URL): runs with an opaque origin
 - **Description:** Write Markdown as task-descriptions for your students, this markdown interpreter additionally allows to integrate formulas, ASCII-art and videos. For more information, see https://github.com/edrys-labs/module-markdown-it
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

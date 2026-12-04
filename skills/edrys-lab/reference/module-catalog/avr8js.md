@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-avr8js
 - **Default rooms (`show-in`):** `*`
 - **Description:** This is an Arduino simulator module for Edrys based on https://github.com/wokwi/avr8js. It must be connected with an additional editor module, such as https://github.com/edrys-labs/module-monaco-editor or https://github.com/edrys-labs/module-blockly-duino-v2. Uploads must be sent with the subject `execute`. For more information and configuration options, see https://github.com/edrys-labs/module-avr8js
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

@@ -14,8 +14,7 @@ the items marked ⚙ automatically. Details are in the linked files.
 - [ ] Every config field the code reads is declared, in the section the code reads it from, and nothing else is.
 - [ ] Fields whose module default isn't the form's start value declare `default` (a boolean that is on by
       default: `default: true`).
-- [ ] ⚙ YAML/`fetch` modules: ASCII only (`&hellip;`, `\u2026`), no `localStorage`/`Edrys.setItem`, only
-      absolute asset URLs.
+- [ ] ⚙ YAML/`fetch` modules: no `localStorage`/`Edrys.setItem`, only absolute asset URLs.
 
 ## Lifecycle ([api.md](api.md#lifecycle))
 
@@ -90,6 +89,9 @@ the items marked ⚙ automatically. Details are in the linked files.
 - [ ] Fills the tile at 250 × 200 px and 1030 × 840 px; no horizontal page scroll.
 - [ ] Loading, empty, not-configured and error states are shown in words.
 - [ ] Labels on inputs, `aria-label` on icon buttons, visible focus.
+- [ ] Own texts follow `Edrys.language` ([api.md](api.md#language)): a table with `en` as the fallback, texts
+      set from JavaScript redrawn on `Edrys.onLanguage()`, settings labels and hints and the description per
+      language. Shared or broadcast text stays language-neutral. No `dir` unless the module has RTL texts.
 
 ## Repository ([publishing.md](publishing.md))
 

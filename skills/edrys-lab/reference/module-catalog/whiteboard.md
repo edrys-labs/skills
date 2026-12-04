@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-whiteboard
 - **Default rooms (`show-in`):** `*`
 - **Description:** Collaborative whiteboard for Edrys classrooms, one board per room, built on Excalidraw. For more information visit: https://github.com/edrys-labs/module-whiteboard
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-arduinoview
 - **Default rooms (`show-in`):** `station`
 - **Description:** Host websites on an Arduino and use them from every browser in the room. The station connects the Arduino via Web Serial (Chrome, Edge or Firefox 151+). For more information and configuration, see: https://github.com/edrys-labs/module-arduinoview
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

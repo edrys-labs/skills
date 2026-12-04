@@ -21,7 +21,7 @@ no server; every peer runs the module's code. Checked against the edrys-Lite sou
 
 | Topic | File |
 |-------|------|
-| `Edrys.*`: lifecycle, properties, configs, messages, state, streams | [reference/api.md](reference/api.md) |
+| `Edrys.*`: lifecycle, properties, theme, language, configs, messages, state, streams | [reference/api.md](reference/api.md) |
 | `<meta>` tags, YAML modules, `fetch`, the `module-config` form schema | [reference/declaration.md](reference/declaration.md) |
 | Choosing messages vs state vs awareness vs streams; patterns and pitfalls | [reference/state-messaging-streams.md](reference/state-messaging-streams.md) |
 | Roles, station modules, hardware and local servers | [reference/roles-and-stations.md](reference/roles-and-stations.md) |
@@ -116,8 +116,8 @@ None of these shows an error in edrys-Lite; the module just doesn't work.
 | `sendStream` from a student | receivers ignore it | send from the station (or a teacher) |
 | Boolean field on by default without `default: true` in the schema | the first Save in the form turns it off | declare `default` |
 | YAML module: `module-config` as a map, or `show-in` as a string | no settings form / module fails to load | `module-config: \|` string; `show-in: ['*']` |
-| YAML or `fetch` module with `…`, `ü`, `✓` | shown as `%u2026` | `&hellip;` in HTML, `\u2026` in JS |
 | YAML or `fetch` module with `localStorage` / `Edrys.setItem` / relative URLs | throws / 404 | HTML module, or absolute URLs and no storage |
+| A translated text sent to the room or stored in shared state | every user sees the sender's language | share a key or state; each user draws the text |
 | Hex colours in module CSS, or editor/terminal colours set once | unreadable in the dark theme, or stuck in the theme it loaded with | `--edrys-*` variables; re-apply widget themes on `onTheme` |
 | edrys-module.css linked before water.css | colours follow the theme, but fonts, buttons and fields keep water's look | link it after water.css |
 | `display: flex` on an element with `hidden` | role-only controls visible to everyone | `[hidden] { display: none !important; }` |

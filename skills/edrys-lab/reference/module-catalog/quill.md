@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-quill
 - **Default rooms (`show-in`):** `*`
 - **Description:** A collaborative rich text editor, which can upload multimedia content too. For more information visit: https://github.com/edrys-labs/module-quill
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

@@ -49,6 +49,7 @@ All set before `onReady` runs. Treat them as read-only.
 | `Edrys.roomLabel` | the room's name to show to people. Teachers can rename numbered rooms; `liveUser.room` stays `Room 2`, so key data on that |
 | `Edrys.liveClass` | `{ users, rooms }`: every present peer by username (all rooms), and every room's state as plain JSON |
 | `Edrys.theme` | `"light"` or `"dark"`, the classroom's theme (`undefined` before the first update) |
+| `Edrys.language` | the user's interface language: `"en"`, `"de"`, `"uk"`, `"ar"`, `"es"` (`"en"` before the first update) |
 | `Edrys.debug` | set `true` to log edrys.js internals to the console |
 
 `displayName` is the short ID (a station's name for a station). `username` is the name the user chose, or `null`.
@@ -74,6 +75,57 @@ The classroom sends its light or dark theme with every update. edrys.js sets
 - With the theme comes the class design's main colour: edrys.js sets `--edrys-primary` and `--edrys-on-primary`
   inline on `<html>`, or removes them for the Standard colour. A change of only that colour calls no `onTheme`
   handler ([design-baseline.md](design-baseline.md#theme)).
+
+### Language
+
+The classroom sends the user's interface language with every update. edrys.js sets `Edrys.language` and
+`<html lang>`, and calls the `Edrys.onLanguage(fn)` handlers with the new language when it changes (the first
+time with the first update, unless it is English). `onLanguage` returns a function that removes the handler.
+It does **not** set `dir`: an untranslated module would be mirrored. A module with Arabic texts sets `dir`
+itself where needed.
+
+A module translates only its own texts: a table with one entry per language, English as the fallback, texts in
+the page marked with `data-i18n`, texts set from JavaScript drawn again in the handler.
+
+```js
+// i18n.js: loaded before the main script (classic script tag, or exported and imported)
+const TEXTS = {
+  en: { run: 'Run', connected: 'connected', waiting: 'Waiting for {name}…' },
+  de: { run: 'Ausführen', connected: 'verbunden', waiting: 'Warte auf {name}…' },
+}
+
+function t(key, vars = {}) {
+  const texts = TEXTS[(window.Edrys?.language || 'en').split('-')[0]] || TEXTS.en
+  return (texts[key] ?? TEXTS.en[key] ?? key).replace(/\{(\w+)\}/g, (m, name) => vars[name] ?? m)
+}
+
+function translatePage() {
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n)
+}
+
+for (const lang of Object.keys(TEXTS))
+  for (const key of Object.keys(TEXTS.en)) console.assert(!!TEXTS[lang][key], `i18n: ${lang}.${key} missing`)
+```
+
+```js
+// main script
+translatePage()
+Edrys.onLanguage?.(() => {
+  translatePage()
+  showStatus(lastStatus) // anything set from JavaScript
+})
+```
+
+- Put the table in its own `i18n.js` next to the main script. Exception: YAML and `fetch` modules, where a
+  relative script loads asynchronously and out of order
+  ([declaration.md](declaration.md#what-a-data-url-changes-yaml-and-fetch)); keep the table inline there.
+- Never translate config values, option values, message subjects, device or compiler output, or anything the
+  teacher wrote.
+- Text sent to everyone or stored in shared state must not depend on one user's language. Share a key or a
+  state (`'connected'`, `true`) and let every user draw the text.
+- A library with its own translations (Blockly, Excalidraw, SurveyJS) can follow the same handler, as long as
+  switching keeps the shared content.
+- Settings labels, hints and the description can be translated too ([declaration.md](declaration.md)).
 
 ### Configs
 

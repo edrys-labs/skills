@@ -12,7 +12,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { CONFIG_TYPES, entryYaml, getModuleInfo } from '../skills/edrys-lab/scripts/lib/module.mjs'
+import { CONFIG_TYPES, english, entryYaml, getModuleInfo } from '../skills/edrys-lab/scripts/lib/module.mjs'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const catalogDir = path.join(root, 'skills/edrys-lab/reference/module-catalog')
@@ -57,7 +57,7 @@ function generated(entry, info) {
         if (f.options) type += `: ${f.options.join(' / ')}`
         if (f.presets) type += ' (presets)'
         const def = f.default !== undefined ? `\`${JSON.stringify(f.default)}\`` : ''
-        lines.push(`| \`${key}\` | ${cell(type)} | ${cell(def)} | ${cell(f.hint || '')} |`)
+        lines.push(`| \`${key}\` | ${cell(type)} | ${cell(def)} | ${cell(english(f.hint))} |`)
       }
       lines.push('')
     }

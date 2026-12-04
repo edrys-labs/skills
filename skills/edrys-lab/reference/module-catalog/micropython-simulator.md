@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-micropython-simulator
 - **Default rooms (`show-in`):** `*`
 - **Description:** A MicroPython simulator module for Edrys: runs Python programs on a simulated Calliope mini 3 or BBC micro:bit v2 and shows the serial output. It must be connected with an additional editor module, such as https://github.com/edrys-labs/module-monaco-editor. Code must be sent with the subject `execute`. For more information and configuration options, see https://github.com/edrys-labs/module-micropython-simulator
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

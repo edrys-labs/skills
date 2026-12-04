@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-liascript
 - **Default rooms (`show-in`):** `*`
 - **Description:** Interactive LiaScript courses (quizzes, surveys, code, animations) from a course URL or Markdown, optionally synced within a room. For more information see https://github.com/edrys-labs/module-liascript
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

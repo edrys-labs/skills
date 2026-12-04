@@ -42,7 +42,7 @@ edrys-Lite fetches the URL first (`fetch(url)`), so the host must allow CORS. Gi
 | Tag | Read as | Notes |
 |-----|---------|-------|
 | `<title>` | module name | **Required.** Without it scraping throws and the module shows as `<Error: exception scraping module>`. |
-| `description` | text in the module list | HTML allowed; link the repository. |
+| `description` | text in the module list | HTML allowed; link the repository. The tag without `lang` is English; one more tag per language (`<meta name="description" lang="de" content="…">`) is shown to users with that language. |
 | `show-in` | the default of the lab's *Show in* (`showInCustom`) | comma list, see below. Default `*`. Only a default: the lab author can change it. |
 | `module-config` | the settings form schema | see below |
 | `icon` | an [mdi](https://pictogrammers.com/library/mdi/) icon name | default `mdi-package` |
@@ -98,6 +98,8 @@ edrys-Lite builds one page from it: `load.links`, then `load.scripts`, then `sty
 - **`module-config` must be a string** (a `|` block holding the schema as YAML or JSON). Written as a YAML map,
   the settings form fails to read it and shows no form.
 
+- `description` can be a map, one text per language: `description: { en: A countdown…, de: Ein Countdown… }`.
+
 - `main` runs **before `body` exists**. Touch the DOM only inside `Edrys.onReady` (≥ 1 s later) or after
   `DOMContentLoaded`.
 - Use absolute `https://` URLs in `load`. Those become normal `<script src>` tags and load in order before
@@ -119,9 +121,6 @@ a normal HTML module has none of these limits.
 
 The page has an opaque origin (`"null"`):
 
-- **Only ASCII.** edrys-Lite encodes the page with `escape()`, which turns `…` into `%u2026`, and the page
-  shows that literally (`Loading%u2026`). Write HTML entities in markup (`Loading&hellip;`, `&#10003;`),
-  `\u2026` in JS strings and `\2026` in CSS `content`.
 - `localStorage`, `sessionStorage`, IndexedDB and cookies throw; so does `Edrys.setItem`.
 - Relative URLs don't resolve. Use absolute URLs for every asset.
 - Service workers and ES module imports by relative path don't work.
@@ -131,7 +130,8 @@ Messages, state, awareness and streams work the same as in an HTML module.
 ## `module-config`: the settings form
 
 The schema has up to four sections, one per config: `config` (every role), `studentConfig`, `teacherConfig`,
-`stationConfig`. Each maps a field name to `{ type, hint, default?, options?, presets? }`. In an HTML meta tag it
+`stationConfig`. Each maps a field name to `{ type, hint, label?, default?, options?, presets? }`. Without
+`label` the form writes out the field name (`runCommand` → "Run command"). In an HTML meta tag it
 is pseudo-JSON with single quotes; edrys-Lite tries `JSON.parse`, then YAML, which accepts single quotes and
 trailing commas. Escape `"` inside the attribute as `&quot;`, newlines in a value as `\n`.
 
@@ -157,6 +157,9 @@ trailing commas. Escape `"` inside the attribute as `&quot;`, newlines in a valu
   as on unless `false`, without `default: true`, is switched off by the first save.
 - Treat `''` (and `null` from a cleared `select`) as "use the default".
 - Give every field a `hint`: it is the only help text the author sees.
+- `label` and `hint` can be one text per language: `'hint': { 'en': 'Initial code', 'de': 'Startcode' }`. The
+  form shows the user's language, else `en`, else any. Always include `en`. Translate only the label and hint;
+  `options`, values and field names stay as they are, because they are what gets saved.
 - Declare every field the code reads, in the section the code reads it from. Don't declare fields the code
   ignores. A field read from `stationConfig` but declared under `config` is never set by the form.
 - A lab author writing YAML can put any value into any section; validate types in code.

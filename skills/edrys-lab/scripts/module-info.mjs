@@ -8,7 +8,7 @@
 //            the others are listed as comments to fill in
 //   --json   print the parsed declaration as JSON
 
-import { CONFIG_TYPES, entryYaml, getModuleInfo } from './lib/module.mjs'
+import { CONFIG_TYPES, english, entryYaml, getModuleInfo } from './lib/module.mjs'
 
 const args = process.argv.slice(2)
 const source = args.find((a) => !a.startsWith('--'))
@@ -62,8 +62,10 @@ if (info.schemaError) {
       if (field.options) parts.push(`options: ${field.options.join(' | ')}`)
       if (field.default !== undefined) parts.push(`default: ${JSON.stringify(field.default)}`)
       if (field.presets) parts.push(`presets for: ${Object.keys(field.presets).join(', ')}`)
-      console.log(`  ${key}  (${parts.join('; ')})`)
-      if (field.hint) console.log(`      ${field.hint.replace(/\s+/g, ' ').trim()}`)
+      const label = english(field.label)
+      console.log(`  ${key}${label ? ` "${label}"` : ''}  (${parts.join('; ')})`)
+      const hint = english(field.hint)
+      if (hint) console.log(`      ${hint.replace(/\s+/g, ' ').trim()}`)
     }
   }
   const unknown = Object.keys(info.schema).filter((k) => !CONFIG_TYPES.includes(k))

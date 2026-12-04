@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-blockly-duino-v2
 - **Default rooms (`show-in`):** `*`
 - **Description:** Program https://www.arduino.cc boards with blocks, together (with synchronize, everyone in a room edits one program) or each on their own, and the run button sends the generated code to the station. Configuration options: https://github.com/edrys-labs/module-blockly-duino-v2
-- **Schema read:** 2026-11-19
+- **Schema read:** 2026-12-04
 
 ### Config schema
 

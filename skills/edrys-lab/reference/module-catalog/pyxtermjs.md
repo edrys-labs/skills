@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-pyxtermjs
 - **Default rooms (`show-in`):** `station`
 - **Description:** This is a terminal-server based on https://github.com/cs01/pyxtermjs. A server should be started locally and shared in station mode. For more information and configuration options, see https://github.com/edrys-labs/module-pyxtermjs
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 
@@ -14,9 +14,9 @@
 
 | Key | Type | Default | Hint |
 |-----|------|---------|------|
-| `server` | string |  | Default terminal-server URl (http://localhost:5000/pty) |
+| `server` | string |  | Default terminal-server URL (http://localhost:5000/pty) |
 | `execute` | string |  | Message subject to execute code (default: execute) |
-| `workflow` | select: arduino-avr / arduino-esp32 / arduino-nano-esp32 / arduino-stm32 / avr-gcc / micropython / native (presets) |  | Terminal workflow (toolchain). Fills in the script below. Leave empty to write your own script. |
+| `workflow` | select: arduino-avr / arduino-esp32 / arduino-nano-esp32 / arduino-stm32 / avr-gcc / micropython / calliope-mini-v2 / native (presets) |  | Terminal workflow (toolchain). Fills in the script below. Leave empty to write your own script. |
 | `board` | combobox: arduino:avr:uno / arduino:avr:mega / arduino:avr:nano / esp32:esp32:esp32 / arduino:esp32:nano_nora / NUCLEO_F401RE / avr128db48 |  | Board identifier for the selected workflow (arduino-cli FQBN or avrdude/avr-gcc MCU). Free text is allowed. |
 | `port` | string |  | Serial port of the device (e.g.: /dev/ttyACM0, /dev/ttyUSB0) |
 | `baud` | number |  | Baud rate used for serial monitoring (default: 9600) |
@@ -35,7 +35,7 @@ this lab: without them the module is 250 × 200px (see [show-in-and-layout.md](.
   stationConfig:
     # server: ''  # string
     # execute: ''  # string
-    # workflow: ''  # select: arduino-avr | arduino-esp32 | arduino-nano-esp32 | arduino-stm32 | avr-gcc | micropython | native
+    # workflow: ''  # select: arduino-avr | arduino-esp32 | arduino-nano-esp32 | arduino-stm32 | avr-gcc | micropython | calliope-mini-v2 | native
     # board: ''  # combobox: arduino:avr:uno | arduino:avr:mega | arduino:avr:nano | esp32:esp32:esp32 | arduino:esp32:nano_nora | NUCLEO_F401RE | avr128db48
     # port: ''  # string
     # baud: 0  # number

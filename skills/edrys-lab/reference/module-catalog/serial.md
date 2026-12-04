@@ -6,7 +6,7 @@
 - **Source:** https://github.com/edrys-labs/module-serial
 - **Default rooms (`show-in`):** `station`
 - **Description:** A WebSerial module for live serial comms with stations
-- **Schema read:** 2026-10-27
+- **Schema read:** 2026-12-04
 
 ### Config schema
 
